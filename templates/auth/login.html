@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log in | SoundSpace{% endblock %}
+{% block content %}
+<main class="auth-page"><form class="auth-card" method="post">
+  <a class="back-link" href="{{ url_for('main.index') }}">← Home</a>
+  <p class="eyebrow">WELCOME BACK</p><h1>Log in</h1>
+  <label>Email<input type="email" name="email" autocomplete="email" required></label>
+  <label>Password<span class="password-field"><input type="password" name="password" autocomplete="current-password" required><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+  <fieldset class="role-picker">
+    <legend>Continue as</legend>
+    <label class="role-option"><input type="radio" name="role" value="listener" {% if request.form.get('role', request.args.get('role', 'listener')) == 'listener' %}checked{% endif %}><span class="role-check">✓</span><span><strong>Listener</strong><small>Listen to music and explore your library</small></span></label>
+    <label class="role-option"><input type="radio" name="role" value="creator" {% if request.form.get('role', request.args.get('role')) == 'creator' %}checked{% endif %}><span class="role-check">✓</span><span><strong>Creator</strong><small>Upload music and manage your catalog</small></span></label>
+  </fieldset>
+  <button class="button" type="submit">Log in</button>
+  <p class="auth-switch">New here? <a href="{{ url_for('auth.signup') }}">Create an account</a></p>
+</form></main>
+{% endblock %}
+

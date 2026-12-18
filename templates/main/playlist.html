@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ playlist.name }} | SoundSpace{% endblock %}
+{% block content %}
+<main class="role-dashboard">
+  <header class="role-dashboard-header"><a class="brand" href="{{ url_for('main.dashboard') }}">♫ <span>SoundSpace</span></a><a class="back-link" href="{{ url_for('main.dashboard', _anchor='playlists') }}">← Your library</a></header>
+  <section class="role-dashboard-content"><p class="eyebrow">YOUR PLAYLIST</p><h1>{{ playlist.name }}</h1><p class="role-intro">{{ tracks|length }} tracks</p>
+    {% if tracks %}<div class="playlist-track-list">{% for track in tracks %}<article class="playlist-track"><div><strong>{{ track.title }}</strong><span>{{ track.artist }} · {{ track.category|title }}</span></div>{% if track.audio_path %}<audio controls preload="none" src="{{ url_for('static', filename=track.audio_path) }}"></audio>{% endif %}</article>{% endfor %}</div>{% else %}<div class="empty-state"><h3>This playlist is empty</h3><p>Go to your library and add tracks from a track's options menu.</p></div>{% endif %}
+  </section>
+</main>
+{% endblock %}

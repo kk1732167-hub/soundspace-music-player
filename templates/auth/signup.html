@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Create account | SoundSpace{% endblock %}
+{% block content %}
+<main class="auth-page"><form class="auth-card" method="post">
+  <a class="back-link" href="{{ url_for('main.index') }}">← Home</a>
+  <p class="eyebrow">START LISTENING</p><h1>Create account</h1>
+  <label>Username<input type="text" name="username" autocomplete="username" required></label>
+  <label>Email<input type="email" name="email" autocomplete="email" required></label>
+  <label>Password<span class="password-field"><input type="password" name="password" minlength="8" autocomplete="new-password" required><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></span><small>Use at least 8 characters.</small></label>
+  <fieldset class="role-picker">
+    <legend>Create account as</legend>
+    <label class="role-option"><input type="radio" name="role" value="listener" checked><span class="role-check">✓</span><span><strong>Listener</strong><small>Discover and save music</small></span></label>
+    <label class="role-option"><input type="radio" name="role" value="creator"><span class="role-check">✓</span><span><strong>Creator</strong><small>Upload and manage your music</small></span></label>
+  </fieldset>
+  <button class="button" type="submit">Sign up</button>
+  <p class="auth-switch">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</form></main>
+{% endblock %}
+

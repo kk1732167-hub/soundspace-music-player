@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}SoundSpace | Listen your way{% endblock %}
+{% block content %}
+<main class="welcome-page">
+  <div class="welcome-card">
+    <p class="eyebrow">SOUNDSPACE</p>
+    <h1>Your music, your space.</h1>
+    <p>Sign in to listen to music or manage your creator catalog.</p>
+    <div class="welcome-actions"><a class="button" href="{{ url_for('auth.login') }}">Log in</a><a class="button button-muted" href="{{ url_for('auth.signup') }}">Create account</a></div>
+  </div>
+</main>
+{% endblock %}

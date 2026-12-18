@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Creator Studio | SoundSpace{% endblock %}
+{% block content %}
+<main class="role-dashboard creator-dashboard">
+  <header class="role-dashboard-header"><a class="brand" href="{{ url_for('main.creator_dashboard') }}">♫ <span>SoundSpace Creator</span></a><div class="account">{{ session.get('username', 'creator') }}<form action="{{ url_for('auth.logout') }}" method="post"><button class="text-button" type="submit">Log out</button></form></div></header>
+  <section class="role-dashboard-content">
+    <p class="eyebrow">CREATOR STUDIO</p><h1>Your music space</h1><p class="role-intro">Upload tracks, update your catalog, and follow listening activity.</p>
+    <div class="overview-grid creator-stats"><article class="overview-card"><span class="overview-icon">♫</span><span class="overview-label">Your tracks</span><strong>{{ tracks|length }}</strong></article><article class="overview-card"><span class="overview-icon">▶</span><span class="overview-label">Total plays</span><strong>{{ total_plays }}</strong></article></div>
+    <section class="overview-panel"><h2>Upload a track</h2><p>Only upload audio that you own or have permission to share. New tracks go to admin review.</p>
+      <form class="upload-form" action="{{ url_for('main.create_track') }}" method="post" enctype="multipart/form-data">
+        <label>Track title<input type="text" name="title" maxlength="120" required></label><label>Artist name<input type="text" name="artist" maxlength="120" required></label>
+        <label>Category<select name="category"><option value="song">Song</option><option value="podcast">Podcast</option><option value="audiobook">Audiobook</option></select></label>
+        <label>Audio file<input type="file" name="audio" accept="audio/*" required><small>MP3, WAV, OGG, M4A, AAC, or FLAC</small></label>
+        <label>Cover photo (optional)<input type="file" name="cover" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG, or WebP image</small></label>
+        <button class="button" type="submit">Upload for review</button>
+      </form>
+    </section>
+    <section class="overview-panel creator-library"><div class="section-heading"><div><p class="eyebrow">YOUR CATALOG</p><h2>Your tracks</h2></div><span>{{ tracks|length }} total</span></div>
+      {% if tracks %}<div class="creator-track-list">{% for track in tracks %}<article class="creator-track creator-track-manage"><span class="creator-track-icon">♫</span><div class="creator-track-info"><strong>{{ track.title }}</strong><span>{{ track.artist }} · {{ track.category|title }} · {{ track.play_count }} plays</span><span class="status-pill {{ 'status-approved' if track.is_approved else 'status-pending' }}">{{ 'Published' if track.is_approved else 'Pending admin review' }}</span></div><details class="manage-menu"><summary>Manage</summary><div class="manage-content"><form action="{{ url_for('main.edit_track', track_id=track.id) }}" method="post"><label>Title<input name="title" value="{{ track.title }}" required></label><label>Artist<input name="artist" value="{{ track.artist }}" required></label><label>Category<select name="category"><option value="song" {{ 'selected' if track.category == 'song' else '' }}>Song</option><option value="podcast" {{ 'selected' if track.category == 'podcast' else '' }}>Podcast</option><option value="audiobook" {{ 'selected' if track.category == 'audiobook' else '' }}>Audiobook</option></select></label><button class="small-button" type="submit">Save changes</button></form><form action="{{ url_for('main.delete_track', track_id=track.id) }}" method="post" onsubmit="return confirm('Remove this track from your catalog?')"><button class="small-button danger-button" type="submit">Delete track</button></form></div></details></article>{% endfor %}</div>
+      {% else %}<div class="empty-state"><div class="empty-icon">♫</div><h3>Your creator catalog is empty</h3><p>Upload your first track using the form above.</p></div>{% endif %}
+    </section>
+  </section>
+</main>
+{% endblock %}

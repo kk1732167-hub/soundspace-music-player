@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | SoundSpace{% endblock %}
+{% block content %}
+<main class="role-dashboard admin-dashboard">
+  <header class="role-dashboard-header"><a class="brand" href="{{ url_for('main.admin_dashboard') }}">♫ <span>SoundSpace Admin</span></a><div class="account">{{ session.get('username', 'admin') }}<form action="{{ url_for('auth.logout') }}" method="post"><button class="text-button" type="submit">Log out</button></form></div></header>
+  <section class="role-dashboard-content">
+    <p class="eyebrow">ADMIN AREA</p><h1>Platform overview</h1><p class="role-intro">Review creator submissions, manage accounts, and handle reports.</p>
+    <div class="overview-grid"><article class="overview-card"><span class="overview-icon">♙</span><span class="overview-label">Accounts</span><strong>{{ counts.users }}</strong></article><article class="overview-card"><span class="overview-icon">♫</span><span class="overview-label">Creators</span><strong>{{ counts.creators }}</strong></article><article class="overview-card"><span class="overview-icon">▶</span><span class="overview-label">Tracks</span><strong>{{ counts.tracks }}</strong></article><article class="overview-card"><span class="overview-icon">◷</span><span class="overview-label">Pending review</span><strong>{{ counts.pending }}</strong></article></div>
+
+    <section class="overview-panel admin-section"><div class="section-heading"><div><p class="eyebrow">CONTENT REVIEW</p><h2>Track submissions</h2></div></div>
+      {% if tracks %}<div class="admin-list">{% for track in tracks %}<article class="admin-row"><div class="admin-row-main"><strong>{{ track.title }}</strong><span>{{ track.artist }} · {{ track.category|title }} · by {{ track.creator_name or 'Legacy track' }}</span><span class="status-pill {{ 'status-approved' if track.is_approved else 'status-pending' }}">{{ 'Published' if track.is_approved else 'Pending review' }}</span></div><div class="admin-row-actions"><form action="{{ url_for('main.review_track', track_id=track.id) }}" method="post"><input type="hidden" name="approved" value="{{ 0 if track.is_approved else 1 }}"><button class="small-button" type="submit">{{ 'Unpublish' if track.is_approved else 'Approve' }}</button></form><form action="{{ url_for('main.admin_delete_track', track_id=track.id) }}" method="post" onsubmit="return confirm('Permanently delete this track?')"><button class="small-button danger-button" type="submit">Delete</button></form></div></article>{% endfor %}</div>{% else %}<div class="empty-state compact"><h3>No tracks to review</h3></div>{% endif %}
+    </section>
+
+    <section class="overview-panel admin-section"><div class="section-heading"><div><p class="eyebrow">ACCOUNT MANAGEMENT</p><h2>Users and creators</h2></div></div>
+      {% if users %}<div class="admin-list">{% for user in users %}<article class="admin-row"><div class="admin-row-main"><strong>{{ user.username }}</strong><span>{{ user.email }} · {{ user.role|title }}</span><span class="status-pill {{ 'status-approved' if user.is_active else 'status-pending' }}">{{ 'Active' if user.is_active else 'Inactive' }}</span></div>{% if user.id != session.get('user_id') %}<form action="{{ url_for('main.toggle_user', user_id=user.id) }}" method="post"><button class="small-button {{ 'danger-button' if user.is_active else '' }}" type="submit">{{ 'Deactivate' if user.is_active else 'Reactivate' }}</button></form>{% else %}<span class="muted-copy">Current admin</span>{% endif %}</article>{% endfor %}</div>{% endif %}
+    </section>
+
+    <section class="overview-panel admin-section"><div class="section-heading"><div><p class="eyebrow">LISTENER REPORTS</p><h2>Open reports</h2></div><span>{{ reports|length }} open</span></div>
+      {% if reports %}<div class="admin-list">{% for report in reports %}<article class="admin-row"><div class="admin-row-main"><strong>{{ report.track_title }}</strong><span>Reported by {{ report.reporter_name }} · {{ report.reason }}</span><span class="muted-copy">{{ report.created_at }}</span></div><form action="{{ url_for('main.resolve_report', report_id=report.id) }}" method="post"><button class="small-button" type="submit">Mark resolved</button></form></article>{% endfor %}</div>{% else %}<div class="empty-state compact"><h3>No open reports</h3><p>New listener reports will appear here.</p></div>{% endif %}
+    </section>
+  </section>
+</main>
+{% endblock %}
