@@ -5,3 +5,6 @@ def register_routes(app):
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp, url_prefix="/auth")
 
+from app.routes import register_routes
+__all__ = ["register_routes"]
+
